@@ -8,7 +8,12 @@
     url === matchUrl && (
       downloads.cancel(id),
       downloads.erase({ id }),
-      tabs.create({ url: url + "#.pdf" })
+      tabs.query({ active: !0, currentWindow: !0 }, t => 
+        tabs.create({
+          url: url + "#.pdf",
+          index: t[0].index + 1
+        })
+      )
     )
   );
 }
